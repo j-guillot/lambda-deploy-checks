@@ -1,0 +1,72 @@
+# Sample deploy job showing where the three checks go. Adapt names and paths.
+#
+#   env-coverage  before anything touches AWS (it is static)
+#   plan-guard    between plan and apply
+#   verify-code   after apply
+#
+# The role and region below are placeholders.
+
+name: Deploy backend
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        # `shell: bash` gives `set -eo pipefail`. Without pipefail, a failing
+        # `terraform show` piped into another command would be hidden.
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install lambda-deploy-checks
+        # Not on PyPI. Replace <owner> with wherever the repository lives, or
+        # vendor a wheel. Pin a tag or commit in a real pipeline.
+        run: pip install "lambda-deploy-checks[aws] @ git+https://github.com/<owner>/lambda-deploy-checks"
+
+      - name: Every function is given the settings its code reads
+        run: lambda-deploy-checks env-coverage
+
+      - name: Build the deployment zip
+        run: make build/lambda.zip
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          # The wrapper adds text to stdout, which would corrupt the plan JSON.
+          terraform_wrapper: false
+
+      - name: Plan to a file
+        working-directory: infra
+        run: |
+          terraform init -input=false
+          terraform plan -input=false -out=tfplan
+
+      - name: Refuse a plan the deploy role cannot apply
+        working-directory: infra
+        run: |
+          terraform show -json tfplan > tfplan.json
+          lambda-deploy-checks plan-guard --config ../lambda-deploy-checks.toml --plan-json tfplan.json
+
+      - name: Apply exactly the plan that was checked
+        working-directory: infra
+        run: terraform apply -input=false tfplan
+
+      - name: Prove the live code is the code that was built
+        run: lambda-deploy-checks verify-code --zip build/lambda.zip --prefix myapp-

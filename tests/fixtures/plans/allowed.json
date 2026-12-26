@@ -1,0 +1,100 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.8",
+  "resource_changes": [
+    {
+      "address": "aws_iam_role.lambda_exec",
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "lambda_exec",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "name": "shop-lambda-exec"
+        },
+        "after": {
+          "name": "shop-lambda-exec"
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "data.aws_caller_identity.current",
+      "mode": "data",
+      "type": "aws_caller_identity",
+      "name": "current",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "read"
+        ],
+        "before": null,
+        "after": {},
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_cloudwatch_metric_alarm.orders_errors",
+      "mode": "managed",
+      "type": "aws_cloudwatch_metric_alarm",
+      "name": "orders_errors",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "alarm_name": "shop-orders-errors",
+          "threshold": 1
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_lambda_layer_version.deps",
+      "mode": "managed",
+      "type": "aws_lambda_layer_version",
+      "name": "deps",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "delete",
+          "create"
+        ],
+        "before": {
+          "layer_name": "shop-deps",
+          "version": "3"
+        },
+        "after": {
+          "layer_name": "shop-deps"
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_s3_object.template",
+      "mode": "managed",
+      "type": "aws_s3_object",
+      "name": "template",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "key": "template.yaml",
+          "etag": "aaa"
+        },
+        "after": {
+          "key": "template.yaml",
+          "etag": "bbb"
+        },
+        "after_unknown": {}
+      }
+    }
+  ]
+}

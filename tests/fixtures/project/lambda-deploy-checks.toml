@@ -1,0 +1,16 @@
+# Config for the fixture project. Paths are relative to this file.
+
+[env-coverage]
+source-root = "backend"
+terraform-dir = "infra"
+# Lambda sets AWS_REGION itself, so Terraform never needs to.
+ignore = ["aws_region"]
+
+[plan-guard]
+allowed-resource-types = [
+    "aws_lambda_layer_version",
+    "aws_cloudwatch_metric_alarm",
+    "aws_s3_object",
+]
+config-allowed-functions = ["shop-orders-*"]
+apply-command = "AWS_PROFILE=admin terraform apply"

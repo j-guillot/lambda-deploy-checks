@@ -1,0 +1,54 @@
+# Sample config. Save as lambda-deploy-checks.toml in the directory you run
+# the tool from, or pass it with --config. The same tables can live in
+# pyproject.toml under [tool.lambda-deploy-checks.<section>].
+# Relative paths resolve against this file's directory.
+
+[verify-code]
+zip = "build/lambda.zip"
+# Every function whose name starts with this is compared to the zip.
+prefix = "myapp-"
+# Or list them: functions = ["myapp-orders-prod", "myapp-reports-prod"]
+region = "us-east-1"
+
+[env-coverage]
+# The directory handler strings are relative to. With
+# handler = "src.orders.handler.handler" and code in backend/src/orders/handler.py
+# the source root is "backend".
+source-root = "backend"
+terraform-dir = "infra"
+# Name(s) of the settings object in your code. Default: ["settings"].
+settings-names = ["settings"]
+# Functions that return the settings object, for get_settings().some_attr.
+settings-factories = ["get_settings"]
+# Only check attributes matching this regex. Default: all of them.
+# attribute-pattern = "_table$"
+# Attributes (globs) that are safe to leave unset. AWS_REGION is set by Lambda.
+ignore = ["aws_region", "log_level"]
+# Terraform resource names to skip: container image functions, or blocks in a
+# shape the parser cannot read (see README, Limits).
+skip-functions = []
+# Fail if fewer functions than this were checked. Set it near your real count
+# so a refactor that hides functions from the parser cannot pass unnoticed.
+min-functions = 1
+
+# Attributes whose environment variable is not simply the upper-cased name.
+[env-coverage.env-map]
+database_url = "DB_URL"
+
+[plan-guard]
+# Resource types the deploy role fully manages (create, update, delete).
+allowed-resource-types = [
+    "aws_lambda_layer_version",
+    "aws_cloudwatch_metric_alarm",
+    "aws_cloudwatch_log_metric_filter",
+    "aws_s3_object",
+]
+# Functions the role may call UpdateFunctionConfiguration on. Globs, matched
+# against function_name and against the Terraform resource address.
+# Code-only updates are always allowed, on every function.
+config-allowed-functions = [
+    "myapp-orders-*",
+    "aws_lambda_function.reports",
+]
+# Shown in the failure message in front of the -target flags.
+apply-command = "cd infra && AWS_PROFILE=admin terraform apply"

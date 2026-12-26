@@ -1,0 +1,129 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.8",
+  "resource_changes": [
+    {
+      "address": "aws_iam_role.lambda_exec",
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "lambda_exec",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "name": "shop-lambda-exec"
+        },
+        "after": {
+          "name": "shop-lambda-exec"
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_lambda_function.orders",
+      "mode": "managed",
+      "type": "aws_lambda_function",
+      "name": "orders",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "function_name": "shop-orders-dev",
+          "handler": "src.orders.handler.handler",
+          "runtime": "python3.12",
+          "timeout": 30,
+          "memory_size": 128,
+          "layers": [],
+          "environment": [
+            {
+              "variables": {
+                "ORDERS_TABLE": "shop-orders-dev"
+              }
+            }
+          ],
+          "source_code_hash": "b2xkLWNvZGUtaGFzaC1vbGQtY29kZS1oYXNoLW9sZC1jb2RlIQ==",
+          "last_modified": "2026-01-01T00:00:00.000+0000",
+          "tags": {},
+          "tags_all": {}
+        },
+        "after": {
+          "function_name": "shop-orders-dev",
+          "handler": "src.orders.handler.handler",
+          "runtime": "python3.12",
+          "timeout": 30,
+          "memory_size": 128,
+          "layers": [],
+          "environment": [
+            {
+              "variables": {
+                "ORDERS_TABLE": "shop-orders-dev"
+              }
+            }
+          ],
+          "source_code_hash": "bmV3LWNvZGUtaGFzaC1uZXctY29kZS1oYXNoLW5ldy1jb2RlISE=",
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_unknown": {
+          "last_modified": true
+        }
+      }
+    },
+    {
+      "address": "aws_lambda_function.reports",
+      "mode": "managed",
+      "type": "aws_lambda_function",
+      "name": "reports",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "function_name": "shop-reports-dev",
+          "handler": "src.reports.handler.handler",
+          "runtime": "python3.12",
+          "timeout": 30,
+          "memory_size": 128,
+          "layers": [],
+          "environment": [
+            {
+              "variables": {
+                "ORDERS_TABLE": "shop-orders-dev"
+              }
+            }
+          ],
+          "source_code_hash": "b2xkLWNvZGUtaGFzaC1vbGQtY29kZS1oYXNoLW9sZC1jb2RlIQ==",
+          "last_modified": "2026-01-01T00:00:00.000+0000",
+          "tags": {},
+          "tags_all": {}
+        },
+        "after": {
+          "function_name": "shop-reports-dev",
+          "handler": "src.reports.handler.handler",
+          "runtime": "python3.12",
+          "timeout": 30,
+          "memory_size": 128,
+          "layers": [],
+          "environment": [
+            {
+              "variables": {
+                "ORDERS_TABLE": "shop-orders-dev"
+              }
+            }
+          ],
+          "source_code_hash": "bmV3LWNvZGUtaGFzaC1uZXctY29kZS1oYXNoLW5ldy1jb2RlISE=",
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_unknown": {
+          "last_modified": true
+        }
+      }
+    }
+  ]
+}

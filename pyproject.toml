@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lambda-deploy-checks"
+version = "0.1.0"
+description = "Three checks for AWS Lambda + Terraform deploys that report success while the outcome is wrong."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Jerimiah Guillot" }]
+keywords = ["aws", "lambda", "terraform", "ci", "deploy"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Build Tools",
+]
+# plan-guard and env-coverage use the standard library only. tomli is the
+# Python 3.10 backport of tomllib. boto3 is needed by verify-code alone and
+# lives in the "aws" extra.
+dependencies = ["tomli>=2.0; python_version < '3.11'"]
+
+[project.optional-dependencies]
+aws = ["boto3>=1.28"]
+
+[project.scripts]
+lambda-deploy-checks = "lambda_deploy_checks.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6", "boto3>=1.28"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lambda_deploy_checks"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["tests/fixtures"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

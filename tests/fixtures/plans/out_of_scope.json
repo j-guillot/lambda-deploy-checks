@@ -1,0 +1,130 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.8",
+  "resource_changes": [
+    {
+      "address": "aws_lambda_function.orders",
+      "mode": "managed",
+      "type": "aws_lambda_function",
+      "name": "orders",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "function_name": "shop-orders-dev",
+          "handler": "src.orders.handler.handler",
+          "runtime": "python3.12",
+          "timeout": 30,
+          "memory_size": 128,
+          "layers": [],
+          "environment": [
+            {
+              "variables": {
+                "ORDERS_TABLE": "shop-orders-dev"
+              }
+            }
+          ],
+          "source_code_hash": "b2xkLWNvZGUtaGFzaC1vbGQtY29kZS1oYXNoLW9sZC1jb2RlIQ==",
+          "last_modified": "2026-01-01T00:00:00.000+0000",
+          "tags": {},
+          "tags_all": {}
+        },
+        "after": {
+          "function_name": "shop-orders-dev",
+          "handler": "src.orders.handler.handler",
+          "runtime": "python3.12",
+          "timeout": 30,
+          "memory_size": 128,
+          "layers": [],
+          "environment": [
+            {
+              "variables": {
+                "ORDERS_TABLE": "shop-orders-dev"
+              }
+            }
+          ],
+          "source_code_hash": "bmV3LWNvZGUtaGFzaC1uZXctY29kZS1oYXNoLW5ldy1jb2RlISE=",
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_unknown": {
+          "last_modified": true
+        }
+      }
+    },
+    {
+      "address": "aws_iam_role_policy.lambda_exec",
+      "mode": "managed",
+      "type": "aws_iam_role_policy",
+      "name": "lambda_exec",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "name": "shop-lambda-exec",
+          "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[]}"
+        },
+        "after": {
+          "name": "shop-lambda-exec",
+          "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{}]}"
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_lambda_function.exports",
+      "mode": "managed",
+      "type": "aws_lambda_function",
+      "name": "exports",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "function_name": "shop-exports-dev",
+          "handler": "src.exports.handler.handler",
+          "runtime": "python3.12",
+          "timeout": 30,
+          "memory_size": 128,
+          "layers": [],
+          "environment": [
+            {
+              "variables": {
+                "ORDERS_TABLE": "shop-orders-dev"
+              }
+            }
+          ],
+          "source_code_hash": "b2xkLWNvZGUtaGFzaC1vbGQtY29kZS1oYXNoLW9sZC1jb2RlIQ==",
+          "last_modified": "2026-01-01T00:00:00.000+0000",
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_cloudwatch_event_rule.nightly[\"exports\"]",
+      "mode": "managed",
+      "type": "aws_cloudwatch_event_rule",
+      "name": "nightly[\"exports\"]",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "shop-nightly-exports",
+          "schedule_expression": "rate(1 day)"
+        },
+        "after_unknown": {}
+      }
+    }
+  ]
+}
