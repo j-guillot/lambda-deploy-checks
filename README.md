@@ -15,7 +15,7 @@ Exit codes are the same for all three: `0` passed, `1` the check found the failu
 Python 3.10 or newer. The package is not published on PyPI. Install from a clone:
 
 ```
-git clone <repository url>
+git clone https://github.com/j-guillot/lambda-deploy-checks.git
 cd lambda-deploy-checks
 pip install .            # env-coverage and plan-guard, standard library only (plus tomli on Python 3.10)
 pip install ".[aws]"     # adds boto3, needed by verify-code

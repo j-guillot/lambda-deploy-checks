@@ -32,9 +32,9 @@ jobs:
           python-version: "3.12"
 
       - name: Install lambda-deploy-checks
-        # Not on PyPI. Replace <owner> with wherever the repository lives, or
+        # Not on PyPI. Installs from the repository. You can also
         # vendor a wheel. Pin a tag or commit in a real pipeline.
-        run: pip install "lambda-deploy-checks[aws] @ git+https://github.com/<owner>/lambda-deploy-checks"
+        run: pip install "lambda-deploy-checks[aws] @ git+https://github.com/j-guillot/lambda-deploy-checks"
 
       - name: Every function is given the settings its code reads
         run: lambda-deploy-checks env-coverage
