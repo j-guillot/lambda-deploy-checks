@@ -326,7 +326,7 @@ Not tested:
 - `plan-guard` has not been run here against plan JSON produced by a real `terraform` binary, and no Terraform version matrix has been tried.
 - `env-coverage` has not been tried on a range of real Terraform codebases. Beyond the one project above, the unsupported shapes are only confirmed to be flagged in unit tests.
 - The sample GitHub Actions workflow in `examples/` is a snippet. It has not been executed.
-- CI for this repository is defined in `.github/workflows/ci.yml` and has not run anywhere yet. Tests were run locally on Python 3.10 and 3.12.
+- CI for this repository (`.github/workflows/ci.yml`) runs the tests on GitHub on every push. Tests were also run locally on Python 3.10 and 3.12.
 
 ## Development
 
